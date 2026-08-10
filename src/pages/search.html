@@ -1,0 +1,103 @@
+<!--PAGE
+{
+  "title": "サイト内検索",
+  "description": "川島第一町内会ホームページのサイト内検索。お知らせ・行事・暮らしの情報をキーワードで探せます。",
+  "group": "その他"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">サイト内検索</h1>
+    <p class="page-lead">キーワードを入れて検索してください（例：ゴミ、防災、夏まつり、加入）。</p>
+
+    <form id="searchForm" role="search" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+      <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">検索キーワード</label>
+      <input type="search" id="q" name="q" placeholder="キーワードを入力" style="flex:1 1 16rem" autocomplete="off">
+      <button type="submit" class="btn">🔍 検索</button>
+    </form>
+
+    <div style="margin-top:.9rem" class="btn-row">
+      <button type="button" class="btn ghost small" data-suggest="ゴミ">ゴミ</button>
+      <button type="button" class="btn ghost small" data-suggest="防災">防災</button>
+      <button type="button" class="btn ghost small" data-suggest="行事">行事</button>
+      <button type="button" class="btn ghost small" data-suggest="加入">加入</button>
+      <button type="button" class="btn ghost small" data-suggest="回覧">回覧</button>
+    </div>
+
+    <p id="searchStatus" class="muted" style="margin-top:1.4rem"></p>
+    <div id="searchResults"></div>
+  </div>
+</section>
+
+<script src="./search-data.js?v={{ build.version }}" defer></script>
+<script>
+(() => {
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('q');
+  const status = document.getElementById('searchStatus');
+  const results = document.getElementById('searchResults');
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function snippet(text, terms) {
+    const lower = text.toLowerCase();
+    let at = -1;
+    for (const t of terms) { const i = lower.indexOf(t); if (i >= 0) { at = i; break; } }
+    const from = at < 0 ? 0 : Math.max(0, at - 55);
+    let s = text.slice(from, from + 190);
+    if (from > 0) s = '…' + s;
+    if (from + 190 < text.length) s += '…';
+    s = esc(s);
+    for (const t of terms) {
+      if (!t) continue;
+      s = s.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`);
+    }
+    return s;
+  }
+
+  function search(query) {
+    const index = window.SITE_SEARCH_INDEX || [];
+    const terms = query.trim().toLowerCase().split(/[\s　]+/).filter(Boolean);
+    results.innerHTML = '';
+    if (!terms.length) { status.textContent = ''; return; }
+    if (!index.length) { status.textContent = '検索データを読み込めませんでした。'; return; }
+
+    const hits = index.map((item) => {
+      const hay = `${item.title} ${item.text}`.toLowerCase();
+      let score = 0;
+      for (const t of terms) {
+        const n = hay.split(t).length - 1;
+        score += n * 10;
+        if (item.title.toLowerCase().includes(t)) score += 25;
+      }
+      return { item, score };
+    }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score).slice(0, 20);
+
+    status.textContent = hits.length ? `「${query}」の検索結果：${hits.length}件` : `「${query}」に一致する情報は見つかりませんでした。`;
+
+    for (const h of hits) {
+      const div = document.createElement('div');
+      div.className = 'search-result';
+      div.innerHTML = `<h3><a href="${esc(h.item.url)}">${esc(h.item.title)}</a></h3><p class="small">${snippet(h.item.text, terms)}</p>`;
+      results.appendChild(div);
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value;
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    search(q);
+  });
+
+  document.querySelectorAll('[data-suggest]').forEach((b) => b.addEventListener('click', () => {
+    input.value = b.dataset.suggest;
+    form.requestSubmit();
+  }));
+
+  window.addEventListener('load', () => {
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { input.value = q; search(q); }
+  });
+})();
+</script>

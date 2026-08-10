@@ -1,0 +1,83 @@
+<!--PAGE
+{
+  "title": "お問い合わせ",
+  "description": "川島第一町内会へのお問い合わせ。掲載内容の修正・削除、加入のご相談、地域情報の掲載依頼を受け付けています。",
+  "group": "メイン"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">お問い合わせ</h1>
+    <p class="page-lead">{{ contact.note }}</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 style="margin-top:0">📝 お問い合わせフォーム</h2>
+        <p>掲載内容の修正・削除、ホームページの不具合、加入のご相談などはこちらから。</p>
+        <p class="btn-row">
+          <a class="btn" id="contactFormBtn" href="#" hidden>フォームを開く</a>
+          <span id="contactFormOff" class="muted">現在準備中です。会館または班長までお知らせください。</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">📢 地域情報の掲載依頼</h2>
+        <p>地域の教室・イベント・お店の情報など、公共性のある情報の掲載を受け付けています。</p>
+        <p class="btn-row">
+          <a class="btn ghost" id="postingFormBtn" href="#" hidden>掲載依頼フォームを開く</a>
+          <span id="postingFormOff" class="muted">現在準備中です。</span>
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">連絡先</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          {{#each contact.items}}
+          <tr><th>{{ this.label }}</th><td>{{ this.value }}</td></tr>
+          {{/each}}
+          <tr><th>{{ org.hallName }}</th><td>{{ org.hallAddress }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice-box" style="margin-top:1.6rem">
+      <p style="margin:0"><strong>個人情報の取り扱いについて</strong></p>
+      <p class="small" style="margin:.4rem 0 0">
+        いただいた情報は、お問い合わせへの対応・掲載内容の確認・必要な連絡のためだけに使用します。
+        お名前・連絡先を、ご本人の同意なくホームページに掲載することはありません。
+        くわしくは<a href="./privacy-policy.html">プライバシーポリシー</a>をご覧ください。
+      </p>
+    </div>
+
+    <div class="warn-box" style="margin-top:1.2rem">
+      <p style="margin:0"><strong>⚠️ 緊急のご連絡には使えません</strong></p>
+      <p class="small" style="margin:.4rem 0 0">
+        火災・救急は <strong>119</strong>、事件・事故は <strong>110</strong> へ。
+        このフォームは町内会の役員が随時確認するもので、すぐに返信できるとは限りません。
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('site:ready', (e) => {
+  const site = e.detail.site;
+  if (!site || !site.api) return;
+  const setup = (url, btnId, offId, label) => {
+    const btn = document.getElementById(btnId);
+    const off = document.getElementById(offId);
+    if (!btn || !off) return;
+    if (url && /^https:\/\//.test(url)) {
+      btn.href = url;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.hidden = false;
+      off.hidden = true;
+    }
+  };
+  setup(site.api.contactFormUrl, 'contactFormBtn', 'contactFormOff');
+  setup(site.api.postingRequestFormUrl, 'postingFormBtn', 'postingFormOff');
+});
+</script>

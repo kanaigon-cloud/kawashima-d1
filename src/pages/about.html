@@ -1,0 +1,66 @@
+<!--PAGE
+{
+  "title": "町内会について",
+  "description": "川島第一町内会の紹介。活動内容、組織、町内会館、加入のご案内。",
+  "group": "メイン"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">町内会について</h1>
+    <p class="page-lead">{{ org.name }}は、{{ org.areaText }}を区域とする自治会組織です。</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">会長あいさつ</h2>
+      <p class="post-body" data-speak>
+        {{ org.name }}のホームページをご覧いただき、ありがとうございます。<br>
+        私たちの町内会は、「{{ org.slogan }}」を合言葉に、防災・防犯・美化活動、そして世代を超えた交流の場づくりに取り組んでいます。<br>
+        近年は、住民のみなさまの生活時間もさまざまになり、回覧板や掲示板だけでは情報が届きにくくなってきました。このホームページは、そうした「知りたいときに、知りたい情報へたどり着ける」場としてご用意したものです。<br>
+        ご意見・ご要望をお寄せいただきながら、少しずつ育てていきたいと考えています。どうぞよろしくお願いいたします。
+      </p>
+      <div class="post-actions"></div>
+      <p class="muted" style="margin-top:1rem">{{ org.name }} 会長　{{ org.presidentName }}</p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">おもな活動</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3 style="margin-top:0">🛡️ 防災・防犯</h3><p>防災訓練、防災備蓄の管理、夜間パトロール、防犯灯の維持管理を行っています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🧹 環境・美化</h3><p>さわやか清掃、ゴミ集積所の管理、公園・道路の見回りを行っています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🎪 行事・交流</h3><p>夏まつり、もちつき大会、体育祭など、世代を超えて集まれる場をつくっています。</p></div>
+      <div class="card"><h3 style="margin-top:0">📰 情報の共有</h3><p>回覧板・掲示板・このホームページで、行政や地域からのお知らせを共有しています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🤝 福祉・見守り</h3><p>高齢の方や子育て世帯への声かけ、地域ケアプラザ・民生委員との連携を行っています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🏫 子ども・青少年</h3><p>子ども会活動、登下校の見守り、小学校・地域団体との連携を行っています。</p></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">組織と会館</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><th>名称</th><td>{{ org.name }}（{{ org.nameKana }}）</td></tr>
+          <tr><th>区域</th><td>{{ org.areaText }}</td></tr>
+          <tr><th>会長</th><td>{{ org.presidentName }}</td></tr>
+          <tr><th>会館</th><td>{{ org.hallName }}<br>{{ org.hallAddress }}</td></tr>
+          <tr><th>沿革</th><td>{{ org.establishedNote }}</td></tr>
+          <tr><th>役員会</th><td>毎月第1火曜日 19:00〜（町内会館 集会室）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">町内会への加入</h2>
+    <div class="card">
+      <p>お引越しされてきた方、これから加入をご検討の方は、お気軽にご相談ください。</p>
+      <ul>
+        <li>町内会費は、防犯灯の電気代・防災用品・行事・回覧の費用にあてられます。</li>
+        <li>行事への参加は自由です。できるときに、できる範囲でご協力いただければ十分です。</li>
+        <li>加入のお申し込み・ご相談は、下記のお問い合わせからお願いします。</li>
+      </ul>
+      <p class="btn-row"><a class="btn" href="./contact.html">加入について問い合わせる</a></p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">よくある質問</h2>
+    <details class="faq"><summary>町内会に入らないといけませんか？</summary><p>加入は任意です。ただし、防犯灯・防災・ゴミ集積所の管理など、地域全体で支えている活動が多くあります。無理のない範囲でご参加いただければ幸いです。</p></details>
+    <details class="faq"><summary>行事に出られないのですが、迷惑になりませんか？</summary><p>いいえ。お仕事や介護、体調など、事情はさまざまです。参加できるときにご参加いただければ十分です。</p></details>
+    <details class="faq"><summary>ホームページに載っている写真を消してほしい</summary><p><a href="./contact.html">お問い合わせ</a>からご連絡ください。確認のうえ、速やかに対応いたします。</p></details>
+    <details class="faq"><summary>回覧板が回ってきません</summary><p>順番が飛んでいる可能性があります。班長または町内会までお知らせください。回覧の内容は<a href="./community-info.html">お知らせ</a>にも掲載しています。</p></details>
+  </div>
+</section>

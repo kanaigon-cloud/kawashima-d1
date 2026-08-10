@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.fullTitle }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<meta name="last-modified" content="{{ build.date }}">
+{{#if page.noindex}}<meta name="robots" content="noindex,nofollow">{{/if}}
+
+<meta property="og:type" content="{{#if page.isTop}}website{{else}}article{{/if}}">
+<meta property="og:site_name" content="{{ org.name }}">
+<meta property="og:title" content="{{ page.fullTitle }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ site.baseUrl }}/assets/img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="{{ site.themeColor }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{ org.shortName }}">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/img/icon-192.png">
+
+<style>
+:root{
+  --bg:{{ colors.bg }};
+  --paper:{{ colors.paper }};
+  --ink:{{ colors.ink }};
+  --muted:{{ colors.muted }};
+  --primary:{{ colors.primary }};
+  --primary-dark:{{ colors.primaryDark }};
+  --accent:{{ colors.accent }};
+  --soft1:{{ colors.soft1 }};
+  --soft2:{{ colors.soft2 }};
+  --soft3:{{ colors.soft3 }};
+  --border:{{ colors.border }};
+  --danger:{{ colors.danger }};
+}
+</style>
+<link rel="stylesheet" href="./assets/css/site.css?v={{ build.version }}">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ org.name }}",
+  "alternateName": "{{ org.nameEn }}",
+  "slogan": "{{ org.slogan }}",
+  "url": "{{ site.baseUrl }}/",
+  "areaServed": "{{ org.areaServed }}"
+}
+</script>
+{{#if analytics.ga4Id}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics.ga4Id }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ analytics.ga4Id }}');</script>
+{{/if}}
+</head>
+<body class="{{ page.bodyClass }}" data-page="{{ page.url }}">
+<a class="skip-link" href="#main">本文へ移動</a>
+{{> header}}
+
+<main id="main">
+{{{ content }}}
+</main>
+
+{{> footer}}
+
+<button type="button" id="toTop" class="to-top" aria-label="ページの先頭へ戻る" hidden>↑</button>
+
+<script>window.SITE_BUILD = "{{ build.version }}";</script>
+<script src="./assets/js/site.js?v={{ build.version }}" defer></script>
+</body>
+</html>

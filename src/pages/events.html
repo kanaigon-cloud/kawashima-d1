@@ -1,0 +1,79 @@
+<!--PAGE
+{
+  "title": "行事予定",
+  "description": "川島第一町内会の年間行事予定。清掃活動・防災訓練・夏まつり・体育祭などの日程をご案内します。",
+  "group": "メイン"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">行事予定</h1>
+    <p class="page-lead">終了した行事は自動的に下の「これまでの行事」へ移動します。各行事は「📅 カレンダーに追加」でスマートフォンの予定表に登録できます。</p>
+
+    <div class="notice-box">
+      <p style="margin:0"><strong>📅 カレンダーをまるごと購読できます</strong></p>
+      <p class="small" style="margin:.3rem 0 .6rem">下のボタンから、行事予定をGoogleカレンダーやiPhoneのカレンダーにまとめて取り込めます。以後、日程が更新されると自動で反映されます。</p>
+      <p class="btn-row"><a class="btn" href="./events.ics">📅 行事カレンダーを取り込む</a></p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem">これからの行事</h2>
+    {{#if events.upcoming}}
+    <div class="event-list">
+      {{#each events.upcoming}}
+      <article class="event" id="{{ this.id }}" data-end="{{ this.end }}">
+        <div class="event-date">
+          <span class="m">{{ this.mLabel }}</span>
+          <span class="d">{{ this.dLabel }}</span>
+          <span class="w">{{ this.wLabel }}</span>
+        </div>
+        <div>
+          <h3>{{ this.title }} <span class="tag">{{ this.category }}</span></h3>
+          <p class="event-meta">
+            <span>{{ this.dateLabel }}</span>
+            {{#if this.timeText}}<span>{{ this.timeText }}</span>{{/if}}
+            {{#if this.place}}<span>会場：{{ this.place }}</span>{{/if}}
+          </p>
+          <p style="margin:.4rem 0 .7rem">{{ this.body }}</p>
+          <p class="btn-row">
+            {{#if this.detailPage}}<a class="btn ghost" href="./{{ this.detailPage }}">くわしく見る</a>{{/if}}
+            <button type="button" class="btn ghost" data-ics="{{ this.id }}" data-ics-title="{{ this.title }}"
+              data-ics-start="{{ this.start }}" data-ics-end="{{ this.end }}" data-ics-place="{{ this.place }}"
+              data-ics-body="{{ this.body }}">📅 カレンダーに追加</button>
+          </p>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="muted">現在、予定されている行事はありません。</p>
+    {{/if}}
+
+    {{#if events.past}}
+    <h2 class="section-title" style="margin-top:2.4rem">これまでの行事</h2>
+    <div class="event-list">
+      {{#each events.past}}
+      <article class="event is-past" id="{{ this.id }}" data-end="{{ this.end }}">
+        <div class="event-date">
+          <span class="m">{{ this.mLabel }}</span>
+          <span class="d">{{ this.dLabel }}</span>
+          <span class="w">{{ this.wLabel }}</span>
+        </div>
+        <div>
+          <h3>{{ this.title }}</h3>
+          <p class="event-meta"><span>{{ this.dateLabel }}</span>{{#if this.place}}<span>会場：{{ this.place }}</span>{{/if}}</p>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    <div class="card" style="margin-top:2rem">
+      <h2 style="margin-top:0">行事についてのお願い</h2>
+      <ul>
+        <li>雨天中止・順延の判断は、当日の朝にこのページと掲示板でお知らせします。</li>
+        <li>どなたでもご参加いただけます。準備・片付けのお手伝いも歓迎です。</li>
+        <li>けが・体調不良には各自でご注意ください。保険の適用範囲はお問い合わせください。</li>
+      </ul>
+    </div>
+  </div>
+</section>

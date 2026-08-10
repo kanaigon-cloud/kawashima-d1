@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">一</span>
+      <span class="brand-text">
+        <strong>{{ org.name }}</strong>
+        <small>{{ org.slogan }}</small>
+      </span>
+    </a>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-label">メニュー</span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="メインメニュー">
+      <ul>
+        {{#each nav}}
+        <li><a href="./{{ this.href }}" data-nav="{{ this.href }}">{{ this.label }}</a></li>
+        {{/each}}
+        <li><a href="./search.html" data-nav="search.html" class="nav-search">🔍 検索</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

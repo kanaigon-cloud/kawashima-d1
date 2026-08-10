@@ -1,0 +1,32 @@
+<!--PAGE
+{
+  "title": "サイトマップ",
+  "description": "川島第一町内会ホームページの全ページ一覧。",
+  "group": "その他"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">サイトマップ</h1>
+    <p class="page-lead">このホームページの全ページ一覧です。</p>
+
+    <div class="grid grid-2">
+      {{#each pages}}
+      <div class="card">
+        <h3 style="margin-top:0"><a href="./{{ this.url }}">{{ this.title }}</a></h3>
+        <p class="small muted" style="margin:0">{{ this.description }}</p>
+      </div>
+      {{/each}}
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">その他のファイル</h2>
+    <ul>
+      <li><a href="./events.ics">行事予定カレンダー（.ics）</a> — カレンダーアプリに取り込めます</li>
+      <li><a href="./sitemap.xml">sitemap.xml</a> — 検索エンジン向け</li>
+      <li><a href="./data/notices.json">notices.json</a> — お知らせのデータ</li>
+      <li><a href="./data/events.json">events.json</a> — 行事のデータ</li>
+    </ul>
+
+    <p class="small muted" style="margin-top:2rem">最終ビルド：{{ build.stamp }}（バージョン {{ build.version }}）</p>
+  </div>
+</section>

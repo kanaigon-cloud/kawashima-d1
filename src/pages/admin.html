@@ -1,0 +1,92 @@
+<!--PAGE
+{
+  "title": "運用ダッシュボード",
+  "description": "役員向けの運用状況ダッシュボード。",
+  "group": "その他",
+  "noindex": true
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">運用ダッシュボード</h1>
+    <p class="page-lead">役員向けのページです。アクセス状況・お知らせの反映状況・リンクの健全性を確認できます。</p>
+
+    <div class="warn-box">
+      <p class="small" style="margin:0">このページは検索避け（noindex）を設定していますが、URLを知っている人は誰でも開けます。機密情報は表示していません。</p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem">ビルド情報</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><th>最終ビルド</th><td>{{ build.stamp }}</td></tr>
+          <tr><th>バージョン</th><td>{{ build.version }}</td></tr>
+          <tr><th>掲載中のお知らせ</th><td>町内会 {{ notices.chonaikai.length }}件 ／ 地域 {{ notices.local.length }}件</td></tr>
+          <tr><th>登録されている行事</th><td>今後 {{ events.upcoming.length }}件 ／ 全 {{ events.all.length }}件</td></tr>
+          <tr><th>Apps Script</th><td id="apiStatus">確認中…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem">アクセス状況</h2>
+    <div class="tiles">
+      <div class="tile"><h3>本日の訪問者</h3><p class="big" id="visitorToday">—</p></div>
+      <div class="tile"><h3>のべ訪問者</h3><p class="big" id="visitorTotal">—</p></div>
+      <div class="tile"><h3>よく見られているページ</h3><ol id="pageRanking" class="small" style="margin:0;padding-left:1.2rem"><li class="muted">読み込み中…</li></ol></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem">確認ボタンが押された数</h2>
+    <div id="reactionSummary" class="table-scroll"><p class="muted">読み込み中…</p></div>
+
+    <h2 class="section-title" style="margin-top:2rem">内部リンクの健全性</h2>
+    <div id="linkReport"><p class="muted">読み込み中…</p></div>
+
+    <h2 class="section-title" style="margin-top:2rem">運用メモ</h2>
+    <div class="card">
+      <ol>
+        <li>回覧板をスキャンして Google ドライブの <strong>00_投入BOX</strong> に入れる。</li>
+        <li>15分ほどでスプレッドシートに「下書き」の記事ができる。</li>
+        <li>内容を確認して <strong>公開</strong> 列にチェックを入れる。</li>
+        <li>1日3回の自動同期、または GitHub の Actions から <strong>sync-notices</strong> を手動実行するとサイトに反映される。</li>
+      </ol>
+      <p class="small muted">くわしくは docs/運用マニュアル.md をご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('site:ready', async (e) => {
+  const site = e.detail.site;
+  const url = site && site.api && site.api.appsScriptUrl;
+  const status = document.getElementById('apiStatus');
+  status.textContent = url ? '接続済み（' + url.slice(0, 60) + '…）' : '未設定（data/site.json の api.appsScriptUrl に貼ってください）';
+
+  // 確認ボタンの集計
+  const box = document.getElementById('reactionSummary');
+  const ids = Array.from(document.querySelectorAll('.post[id]')).map((p) => p.id);
+  if (!url) { box.innerHTML = '<p class="muted">Apps Script が未設定のため集計できません。</p>'; }
+  else {
+    try {
+      const r = await window.SITE_API.jsonp(url, { action: 'summary', articleIds: 'ALL' });
+      const counts = (r && r.counts) || {};
+      const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      box.innerHTML = rows.length
+        ? '<table><thead><tr><th>記事ID</th><th>確認数</th></tr></thead><tbody>'
+          + rows.map(([k, v]) => `<tr><td><a href="./community-info.html#${k}">${k}</a></td><td>${v}</td></tr>`).join('')
+          + '</tbody></table>'
+        : '<p class="muted">まだ確認ボタンは押されていません。</p>';
+    } catch { box.innerHTML = '<p class="muted">集計を取得できませんでした。</p>'; }
+  }
+
+  // リンクレポート
+  const lr = document.getElementById('linkReport');
+  try {
+    const res = await fetch('./link-report.json?v=' + (window.SITE_BUILD || ''));
+    const j = await res.json();
+    lr.innerHTML = j.broken.length
+      ? `<div class="warn-box"><p style="margin:0"><strong>リンク切れ ${j.broken.length}件</strong></p><ul class="small">`
+        + j.broken.map((b) => `<li>${b.from} → ${b.to}</li>`).join('') + '</ul></div>'
+      : `<p class="muted">内部リンク ${j.total}件、すべて正常です（${j.checkedAt} 時点）。</p>`;
+  } catch { lr.innerHTML = '<p class="muted">レポートを読み込めませんでした。</p>'; }
+});
+</script>

@@ -1,0 +1,73 @@
+{
+  "_comment": "年間行事予定。start/end は YYYY-MM-DD。end を過ぎた行事はサイト上で自動的に非表示になります。featured:true の行事はトップページに大きく出ます。detailPage を書くとその特設ページへリンクします。※日程はすべて仮です。実際の予定に差し替えてください。",
+  "updatedAt": "2026-08-10",
+  "items": [
+    {
+      "id": "sawayaka-cleaning-spring",
+      "title": "さわやか清掃（春）",
+      "start": "2027-03-07",
+      "end": "2027-03-07",
+      "timeText": "9:00〜10:00",
+      "place": "町内各所",
+      "category": "美化",
+      "body": "町内の道路・公園の清掃を行います。軍手と火ばさみをお持ちください。雨天中止。",
+      "featured": false
+    },
+    {
+      "id": "boushi-kunren-2026",
+      "title": "防災訓練",
+      "start": "2026-09-06",
+      "end": "2026-09-06",
+      "timeText": "9:30〜11:30",
+      "place": "町内会館前広場",
+      "category": "防災",
+      "body": "初期消火・救護・避難所開設の訓練を行います。どなたでもご参加いただけます。",
+      "featured": true
+    },
+    {
+      "id": "natsu-matsuri-2026",
+      "title": "夏まつり",
+      "start": "2026-08-29",
+      "end": "2026-08-30",
+      "timeText": "16:00〜20:00",
+      "place": "町内会館前広場",
+      "category": "行事",
+      "body": "盆踊り・模擬店・子ども神輿。ボランティアも募集しています。",
+      "featured": true,
+      "detailPage": "event-template.html"
+    },
+    {
+      "id": "undoukai-2026",
+      "title": "地区体育祭",
+      "start": "2026-10-11",
+      "end": "2026-10-11",
+      "timeText": "9:00〜15:00",
+      "place": "川島小学校 校庭",
+      "category": "行事",
+      "body": "小学生から大人まで参加できる競技を用意しています。",
+      "featured": false
+    },
+    {
+      "id": "mochitsuki-2026",
+      "title": "もちつき大会",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "timeText": "10:00〜13:00",
+      "place": "町内会館",
+      "category": "行事",
+      "body": "つきたてのお餅をふるまいます。お椀とお箸をお持ちください。",
+      "featured": false
+    },
+    {
+      "id": "teireikai-monthly",
+      "title": "役員定例会",
+      "start": "2026-09-01",
+      "end": "2026-09-01",
+      "timeText": "19:00〜20:30",
+      "place": "町内会館 集会室",
+      "category": "会議",
+      "body": "毎月第1火曜日に開催しています。議題のある方は事前にご連絡ください。",
+      "featured": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!--PAGE
+{
+  "title": "プライバシーポリシー",
+  "description": "川島第一町内会ホームページにおける個人情報・アクセス情報の取り扱いについて。",
+  "group": "その他"
+}
+-->
+<section class="section">
+  <div class="wrap">
+    <h1 class="page-title">プライバシーポリシー</h1>
+    <p class="page-lead">{{ org.name }}（以下「当会」）は、本ホームページの運営にあたり、次のとおり個人情報を取り扱います。</p>
+
+    <h2 class="section-title">1. 取得する情報</h2>
+    <ul>
+      <li><strong>お問い合わせ・掲載依頼フォームに入力された情報</strong>（お名前、連絡先、お問い合わせ内容など）</li>
+      <li><strong>アクセス状況の統計情報</strong>（閲覧ページ、閲覧日、ブラウザが自動発行する匿名のID）</li>
+      <li><strong>「確認しました」ボタンの押下記録</strong>（匿名のIDと記事IDのみ。誰が押したかは分かりません）</li>
+    </ul>
+
+    <h2 class="section-title">2. 利用目的</h2>
+    <ul>
+      <li>お問い合わせへの回答、掲載内容の確認、必要な連絡のため</li>
+      <li>どのお知らせが読まれているかを把握し、情報の出し方を改善するため</li>
+      <li>ホームページの不具合の把握と修正のため</li>
+    </ul>
+
+    <h2 class="section-title">3. 第三者への提供</h2>
+    <p>法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。お名前・連絡先をホームページに掲載することもありません。</p>
+
+    <h2 class="section-title">4. 利用している外部サービス</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>サービス</th><th>用途</th><th>提供元</th></tr></thead>
+        <tbody>
+          <tr><td>GitHub Pages</td><td>ホームページの公開</td><td>GitHub, Inc.</td></tr>
+          <tr><td>Google フォーム / スプレッドシート / Apps Script</td><td>お問い合わせ受付、お知らせの管理、アクセス集計</td><td>Google LLC</td></tr>
+          <tr><td>Google Drive</td><td>回覧資料・写真の保管と配信</td><td>Google LLC</td></tr>
+          <tr><td>Open-Meteo</td><td>天気予報の表示</td><td>Open-Meteo</td></tr>
+          {{#if analytics.ga4Id}}<tr><td>Google Analytics</td><td>アクセス解析</td><td>Google LLC</td></tr>{{/if}}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">5. 生成AIの利用について</h2>
+    <p>
+      回覧板などの紙資料をホームページ用の記事にする作業の一部で、生成AI（文字の読み取りと要約）を利用しています。
+      AIが作成した文章は、<strong>必ず町内会の担当者が内容を確認したうえで公開</strong>しています。AIの出力をそのまま掲載することはありません。
+      また、氏名・電話番号などの個人情報は記事本文から取り除いています。
+    </p>
+
+    <h2 class="section-title">6. 写真の取り扱い</h2>
+    <p>行事の写真は、掲載の許可をいただいたものだけを使用します。掲載を希望されない写真がある場合は、<a href="./contact.html">お問い合わせ</a>よりご連絡ください。速やかに削除いたします。</p>
+
+    <h2 class="section-title">7. Cookie・ブラウザへの保存</h2>
+    <p>本サイトは広告目的のCookieを使用しません。「確認しました」の押下状況や訪問者IDは、お使いのブラウザ内（localStorage）にのみ保存されます。ブラウザの履歴・サイトデータを削除すると消去されます。</p>
+
+    <h2 class="section-title">8. お問い合わせ窓口</h2>
+    <p>個人情報の開示・訂正・削除のご請求は、<a href="./contact.html">お問い合わせ</a>より承ります。</p>
+
+    <p class="small muted" style="margin-top:2rem">制定日：2026年8月10日／最終改定：{{ build.date }}</p>
+  </div>
+</section>

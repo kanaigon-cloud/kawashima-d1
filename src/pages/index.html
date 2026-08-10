@@ -1,0 +1,163 @@
+<!--PAGE
+{
+  "title": "ホーム",
+  "description": "川島第一町内会の公式ホームページ。お知らせ・行事予定・ゴミ収集日・防災情報をお届けします。",
+  "group": "メイン",
+  "isTop": true
+}
+-->
+<section class="hero">
+  <div class="wrap">
+    <p class="small muted" id="todayLabel"></p>
+    <h1>{{ org.slogan }}</h1>
+    <p>{{ org.name }}の公式ホームページです。<br>お知らせ・行事予定・ゴミの日・防災情報を、ここひとつで確認できます。</p>
+    <p class="hero-meta">
+      <span id="seasonalFlower"></span>
+    </p>
+    <p class="notice-box" id="dailyMessage" style="margin-top:1rem"></p>
+
+    <nav class="quick-links" aria-label="よく見られる情報">
+      <a href="./community-info.html"><span class="qi">📢</span>お知らせ</a>
+      <a href="./events.html"><span class="qi">📅</span>行事予定</a>
+      <a href="#garbageTile"><span class="qi">🗑️</span>ゴミの日</a>
+      <a href="./about.html"><span class="qi">🏠</span>町内会について</a>
+      <a href="./contact.html"><span class="qi">✉️</span>お問い合わせ</a>
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="tiles">
+      <div class="tile" id="weatherTile">
+        <h3>🌤️ 今日の天気</h3>
+        <p class="big"><span id="weatherMain">読み込み中</span> <span id="weatherTemp"></span></p>
+        <p class="sub" id="weatherSub">{{ geo.placeLabel }}</p>
+      </div>
+
+      <div class="tile" id="garbageTile">
+        <h3>🗑️ ゴミ収集日</h3>
+        <p class="big" style="font-size:1.15rem">今日：<span id="garbageToday">—</span></p>
+        <p class="sub">明日：<span id="garbageTomorrow">—</span></p>
+        <ul class="garbage-list" id="garbageWeek"></ul>
+        <p class="sub" style="margin-top:.6rem">対象区域：<span id="garbageArea"></span>／
+          <a href="{{ garbage.referenceUrl }}" target="_blank" rel="noopener">横浜市の分け方・出し方 ↗</a></p>
+      </div>
+
+      <div class="tile">
+        <h3>👥 アクセス</h3>
+        <p class="big">本日 <span id="visitorToday">—</span></p>
+        <p class="sub">のべ <span id="visitorTotal">—</span></p>
+        <p class="sub">よく見られているページ</p>
+        <ol id="pageRanking" class="small" style="margin:.2rem 0 0;padding-left:1.2rem">
+          <li class="muted">集計を準備しています。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">新着のお知らせ</h2>
+    {{#if notices.latest}}
+    <ul class="notice-list">
+      {{#each notices.latest}}
+      <li>
+        <a href="./community-info.html#{{ this.id }}">
+          <time datetime="{{ this.start }}">{{ this.start }}</time>
+          <span class="tag">{{ this.category }}</span>
+          <span class="n-title">{{ this.title }}</span>
+        </a>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="muted">現在お知らせはありません。</p>
+    {{/if}}
+    <p class="btn-row" style="margin-top:1.2rem">
+      <a class="btn ghost" href="./community-info.html">お知らせ一覧を見る →</a>
+    </p>
+  </div>
+</section>
+
+{{#if events.featured}}
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">まもなく開催</h2>
+    <div class="grid grid-2">
+      {{#each events.featured}}
+      <div class="card">
+        <span class="tag accent">{{ this.category }}</span>
+        <h3 style="margin:.5rem 0 .3rem">{{ this.title }}</h3>
+        <p class="muted small" style="margin:0">{{ this.dateLabel }}{{#if this.timeText}} ／ {{ this.timeText }}{{/if}}</p>
+        <p class="muted small" style="margin:0 0 .6rem">会場：{{ this.place }}</p>
+        <p class="countdown">あと <strong data-countdown="{{ this.start }}" data-countdown-end="{{ this.end }}" data-countdown-num></strong> 日</p>
+        <p>{{ this.body }}</p>
+        <p class="btn-row">
+          {{#if this.detailPage}}<a class="btn" href="./{{ this.detailPage }}">くわしく見る</a>{{/if}}
+          <button type="button" class="btn ghost" data-ics="{{ this.id }}" data-ics-title="{{ this.title }}"
+            data-ics-start="{{ this.start }}" data-ics-end="{{ this.end }}" data-ics-place="{{ this.place }}"
+            data-ics-body="{{ this.body }}">📅 カレンダーに追加</button>
+        </p>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">直近の行事予定</h2>
+    {{#if events.top}}
+    <div class="event-list">
+      {{#each events.top}}
+      <article class="event" data-end="{{ this.end }}">
+        <div class="event-date">
+          <span class="m">{{ this.mLabel }}</span>
+          <span class="d">{{ this.dLabel }}</span>
+          <span class="w">{{ this.wLabel }}</span>
+        </div>
+        <div>
+          <h3>{{ this.title }}</h3>
+          <p class="event-meta">
+            <span>{{ this.dateLabel }}</span>
+            {{#if this.timeText}}<span>{{ this.timeText }}</span>{{/if}}
+            {{#if this.place}}<span>会場：{{ this.place }}</span>{{/if}}
+          </p>
+          <p style="margin:.4rem 0 0">{{ this.body }}</p>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="muted">予定されている行事はありません。</p>
+    {{/if}}
+    <p class="btn-row" style="margin-top:1.2rem">
+      <a class="btn ghost" href="./events.html">年間行事予定を見る →</a>
+      <a class="btn ghost" href="./events.ics">📅 カレンダーを購読する</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 style="margin-top:0">📱 ホーム画面に追加できます</h2>
+        <p>このページはスマートフォンのホーム画面に追加すると、アプリのように開けます。</p>
+        <ul>
+          <li><strong>iPhone（Safari）</strong>：画面下の共有ボタン → 「ホーム画面に追加」</li>
+          <li><strong>Android（Chrome）</strong>：右上のメニュー → 「ホーム画面に追加」</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">🔊 読み上げ機能があります</h2>
+        <p>お知らせのページでは「🔊 読み上げ」ボタンを押すと、本文を音声で読み上げます。</p>
+        <p class="muted small">文字が読みづらいとき、家事をしながら聞きたいときにお使いください。</p>
+        <p class="btn-row"><a class="btn ghost" href="./community-info.html">お知らせで試す →</a></p>
+      </div>
+    </div>
+  </div>
+</section>

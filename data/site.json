@@ -1,0 +1,177 @@
+{
+  "_comment": "このファイルが町内会の固有情報の唯一の置き場所です。名前・住所・色・連絡先を変えたい時はここだけ直してください。ビルドすると全ページに反映されます。",
+
+  "org": {
+    "name": "川島第一町内会",
+    "shortName": "川島第一",
+    "nameKana": "かわしまだいいちちょうないかい",
+    "nameEn": "Kawashima Daiichi Neighborhood Association",
+    "slogan": "つながる、支えあう、川島第一",
+    "areaText": "横浜市保土ケ谷区川島町（※対象区域は要差し替え）",
+    "areaServed": "神奈川県横浜市保土ケ谷区",
+    "city": "横浜市",
+    "ward": "保土ケ谷区",
+    "hallName": "川島第一町内会館",
+    "hallAddress": "※会館住所を記入してください",
+    "presidentName": "※会長名を記入してください",
+    "establishedNote": "※沿革を記入してください"
+  },
+
+  "site": {
+    "baseUrl": "https://kanaigon-cloud.github.io/kawashima-d1",
+    "repo": "kanaigon-cloud/kawashima-d1",
+    "description": "川島第一町内会の公式ホームページ。お知らせ・行事予定・防災情報・暮らしの案内をお届けします。",
+    "lang": "ja",
+    "themeColor": "#2e6f8e",
+    "backgroundColor": "#f6fafc"
+  },
+
+  "geo": {
+    "_comment": "天気表示に使う座標。川島町付近の暫定値。正確な会館位置に差し替え可。",
+    "lat": 35.4703,
+    "lon": 139.5687,
+    "placeLabel": "川島町周辺"
+  },
+
+  "colors": {
+    "bg": "#f6fafc",
+    "paper": "#ffffff",
+    "ink": "#16323f",
+    "muted": "#5b7684",
+    "primary": "#2e6f8e",
+    "primaryDark": "#1f4f66",
+    "accent": "#e8a33d",
+    "soft1": "#eef6fa",
+    "soft2": "#fff6e6",
+    "soft3": "#f1f8f4",
+    "border": "#d3e4ec",
+    "danger": "#c0392b"
+  },
+
+  "api": {
+    "_comment": "Apps Script をデプロイしたら、そのウェブアプリURL(/exec で終わるもの)を appsScriptUrl に貼ってください。空のままでもサイトは正常に動きます（該当機能が静かに無効になるだけ）。",
+    "appsScriptUrl": "",
+    "contactFormUrl": "",
+    "postingRequestFormUrl": ""
+  },
+
+  "analytics": {
+    "_comment": "Google Analytics 4 の測定ID (G-XXXXXXXXXX)。空なら計測タグを出力しません。",
+    "ga4Id": ""
+  },
+
+  "assets": {
+    "logo": "assets/img/logo.png",
+    "ogImage": "assets/img/ogp.png",
+    "hallPhoto": "assets/img/hall.jpg",
+    "presidentPhoto": "assets/img/president.jpg"
+  },
+
+  "contact": {
+    "note": "お問い合わせはフォームからお願いします。回覧板・掲示板でもご連絡いただけます。",
+    "items": [
+      { "label": "町内会館", "value": "※電話番号を記入してください" },
+      { "label": "保土ケ谷区役所", "value": "045-334-6262" }
+    ]
+  },
+
+  "garbage": {
+    "_comment": "ゴミ収集日。type は 燃やすごみ/プラスチック/缶びんペット/古紙/小さな金属 など自由。weekdays は 0=日 1=月 ... 6=土。weeks を入れると『第n週のみ』になります。※横浜市の実際の収集日に必ず差し替えてください。",
+    "areaLabel": "川島町（※要確認）",
+    "referenceUrl": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/",
+    "schedule": [
+      { "type": "燃やすごみ", "icon": "🔥", "weekdays": [2, 5] },
+      { "type": "プラスチック製容器包装", "icon": "🧴", "weekdays": [1] },
+      { "type": "缶・びん・ペットボトル", "icon": "🥫", "weekdays": [4] },
+      { "type": "古紙・古布", "icon": "📰", "weekdays": [3], "weeks": [1, 3] },
+      { "type": "小さな金属類・スプレー缶", "icon": "🔩", "weekdays": [4], "weeks": [2, 4] }
+    ]
+  },
+
+  "nav": [
+    { "label": "ホーム", "href": "index.html" },
+    { "label": "お知らせ", "href": "community-info.html" },
+    { "label": "行事予定", "href": "events.html" },
+    { "label": "町内会について", "href": "about.html" },
+    { "label": "お問い合わせ", "href": "contact.html" }
+  ],
+
+  "footerLinks": [
+    { "label": "サイト内検索", "href": "search.html" },
+    { "label": "サイトマップ", "href": "sitemap.html" },
+    { "label": "お問い合わせ", "href": "contact.html" },
+    { "label": "プライバシーポリシー", "href": "privacy-policy.html" }
+  ],
+
+  "externalLinks": [
+    { "label": "横浜市 保土ケ谷区役所", "href": "https://www.city.yokohama.lg.jp/hodogaya/" },
+    { "label": "横浜市 ごみと資源の分け方・出し方", "href": "https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/" },
+    { "label": "神奈川県 防災情報ポータル", "href": "https://bousai.pref.kanagawa.jp/" },
+    { "label": "気象庁", "href": "https://www.jma.go.jp/" }
+  ],
+
+  "reaction": {
+    "_comment": "「確認しました」ボタンを押した数で変わる称号。threshold は必要件数。",
+    "stages": [
+      { "threshold": 0, "label": "はじめまして" },
+      { "threshold": 1, "label": "地域見守りスタート" },
+      { "threshold": 3, "label": "地域見守り隊" },
+      { "threshold": 6, "label": "地域応援隊" },
+      { "threshold": 10, "label": "川島第一サポーター" },
+      { "threshold": 15, "label": "サポーター ブロンズ" },
+      { "threshold": 22, "label": "サポーター シルバー" },
+      { "threshold": 30, "label": "サポーター ゴールド" },
+      { "threshold": 45, "label": "サポーター プラチナ" },
+      { "threshold": 60, "label": "川島第一レジェンドサポーター" }
+    ]
+  },
+
+  "dailyMessages": [
+    "おはようございます。今日も川島第一町内会エリアが穏やかな一日になりますように。",
+    "ご近所への「こんにちは」のひと声が、いちばんの防犯対策です。",
+    "回覧板は次のお宅へ。急がず、でも止めずに回しましょう。",
+    "災害時の集合場所、ご家族で話し合っていますか。",
+    "ゴミは収集日の朝に出しましょう。カラス対策にもなります。",
+    "しばらく顔を見ないご近所さんがいたら、そっと気にかけてみてください。",
+    "自転車の鍵かけ、ひと手間で被害を防げます。",
+    "町内会の行事は、どなたでも気軽にご参加いただけます。",
+    "消火器の期限、確認したのはいつでしたか。",
+    "散歩のついでに、道の危ないところを見つけたら教えてください。",
+    "非常持ち出し袋の中身、賞味期限は大丈夫ですか。",
+    "「怪しい電話」は、まず切って、家族か警察へ相談を。",
+    "落ち葉や枝は、ご近所と分担するとあっという間に片付きます。",
+    "掲示板の貼り紙、破れていたら教えてください。すぐ直します。",
+    "地域の子どもたちに「おかえり」の一言を。",
+    "水道・電気の元栓の位置、ご存じですか。",
+    "夜道の一灯が、誰かの安心になります。",
+    "困りごとは一人で抱えず、町内会にご相談ください。",
+    "町内会費は、街灯・防災・行事のために使われています。",
+    "自宅前のちょっとした掃除が、街全体をきれいにします。",
+    "救急箱の中身、そろそろ見直しどきかもしれません。",
+    "ハザードマップ、ご自宅の色を確認しておきましょう。",
+    "ご近所の顔を知っていることが、いちばんの災害対策です。",
+    "傘の忘れ物、会館で預かっていることがあります。",
+    "犬の散歩、フンの持ち帰りにご協力ください。",
+    "台風の前に、ベランダの飛びそうなものを片付けましょう。",
+    "行事の写真、掲載してほしくない方はお声がけください。",
+    "空き家・空き地で気になることがあれば教えてください。",
+    "町内会のお知らせは、このホームページでも見られます。",
+    "スマホのホーム画面に追加すると、アプリのように開けます。",
+    "今日も一日、おだやかにお過ごしください。"
+  ],
+
+  "seasonalFlowers": [
+    { "month": 1, "name": "スイセン", "words": "うぬぼれ・神秘" },
+    { "month": 2, "name": "ウメ", "words": "高潔・忠実" },
+    { "month": 3, "name": "サクラ", "words": "精神の美" },
+    { "month": 4, "name": "チューリップ", "words": "思いやり" },
+    { "month": 5, "name": "ツツジ", "words": "節度・慎み" },
+    { "month": 6, "name": "アジサイ", "words": "family・団らん" },
+    { "month": 7, "name": "アサガオ", "words": "はかない恋・固い絆" },
+    { "month": 8, "name": "ヒマワリ", "words": "あこがれ・憧憬" },
+    { "month": 9, "name": "ヒガンバナ", "words": "情熱・再会" },
+    { "month": 10, "name": "キンモクセイ", "words": "謙虚・真実" },
+    { "month": 11, "name": "サザンカ", "words": "ひたむきさ" },
+    { "month": 12, "name": "シクラメン", "words": "遠慮・内気" }
+  ]
+}

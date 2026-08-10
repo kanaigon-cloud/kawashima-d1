@@ -1,0 +1,6 @@
+{
+  "_comment": "このファイルは GitHub Actions (sync-notices.yml) がスプレッドシートから自動生成します。手で編集しても構いませんが、次の自動同期で上書きされます。手で残したいお知らせは data/notices-manual.json に書いてください。",
+  "generatedAt": "",
+  "source": "seed",
+  "items": []
+}

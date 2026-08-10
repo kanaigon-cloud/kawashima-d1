@@ -1,0 +1,108 @@
+<!--PAGE
+{
+  "title": "夏まつり",
+  "description": "川島第一町内会 夏まつりの特設ページ。日程・見どころ・ボランティア募集・アクセスのご案内。",
+  "group": "行事"
+}
+-->
+<!--
+    行事の特設ページ テンプレート
+    別の行事のページを作るときは、このファイルをコピーして
+      1) ファイル名を変える（例 mochitsuki.html）
+      2) 上の PAGE メタの title / description を変える
+      3) 本文中の events.byId.natsu-matsuri-2026 の部分を、data/events.json の id に一括置換する
+      4) 見どころ・タイムテーブルの中身を書き換える
+    だけで完成します。
+-->
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag accent">{{ events.byId.natsu-matsuri-2026.category }}</span>
+    <h1>{{ events.byId.natsu-matsuri-2026.title }}</h1>
+    <p>{{ events.byId.natsu-matsuri-2026.body }}</p>
+    <p class="countdown">開催まで あと
+      <strong data-countdown="{{ events.byId.natsu-matsuri-2026.start }}"
+              data-countdown-end="{{ events.byId.natsu-matsuri-2026.end }}"
+              data-countdown-num>—</strong> 日</p>
+    <p class="hero-meta">
+      <span>📅 {{ events.byId.natsu-matsuri-2026.dateLabel }}</span>
+      <span>🕓 {{ events.byId.natsu-matsuri-2026.timeText }}</span>
+      <span>📍 {{ events.byId.natsu-matsuri-2026.place }}</span>
+    </p>
+    <p class="btn-row" style="margin-top:1rem">
+      <button type="button" class="btn" data-ics="{{ events.byId.natsu-matsuri-2026.id }}"
+        data-ics-title="{{ events.byId.natsu-matsuri-2026.title }}"
+        data-ics-start="{{ events.byId.natsu-matsuri-2026.start }}"
+        data-ics-end="{{ events.byId.natsu-matsuri-2026.end }}"
+        data-ics-place="{{ events.byId.natsu-matsuri-2026.place }}"
+        data-ics-body="{{ events.byId.natsu-matsuri-2026.body }}">📅 カレンダーに追加</button>
+      <button type="button" class="btn ghost" id="shareBtn">🔗 このページを共有</button>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">見どころ</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3 style="margin-top:0">🏮 盆踊り</h3><p>やぐらを囲んでの盆踊り。踊りの練習会も開催します。初めての方も輪に入ってどうぞ。</p></div>
+      <div class="card"><h3 style="margin-top:0">🍢 模擬店</h3><p>焼きそば・かき氷・飲み物などをご用意します。売り切れ次第終了です。</p></div>
+      <div class="card"><h3 style="margin-top:0">🥁 子ども神輿・太鼓</h3><p>子どもたちによる神輿と太鼓。参加するお子さんも募集しています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🎤 ステージ</h3><p>地域のみなさんによる演芸・演奏。出演の申し込みも受け付けています。</p></div>
+      <div class="card"><h3 style="margin-top:0">🎁 お楽しみ抽選会</h3><p>最終日の終盤に実施します。会場でお配りする抽選券をお持ちください。</p></div>
+      <div class="card"><h3 style="margin-top:0">🧊 熱中症対策</h3><p>給水所・休憩スペースを設けます。飲み物と帽子をお持ちください。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">タイムテーブル</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>時刻</th><th>1日目</th><th>2日目</th></tr></thead>
+        <tbody>
+          <tr><td>16:00</td><td>開場・模擬店オープン</td><td>開場・模擬店オープン</td></tr>
+          <tr><td>17:00</td><td>子ども神輿</td><td>ステージ発表</td></tr>
+          <tr><td>18:00</td><td>開会あいさつ・盆踊り</td><td>盆踊り</td></tr>
+          <tr><td>19:30</td><td>—</td><td>お楽しみ抽選会</td></tr>
+          <tr><td>20:00</td><td>終了</td><td>終了・閉会あいさつ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">※ 内容・時刻は変更になる場合があります。最新情報は<a href="./community-info.html">お知らせ</a>でご確認ください。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">参加・お手伝いの募集</h2>
+    <div class="notice-box">
+      <p style="margin:0"><strong>ボランティア・出演・お子さんの参加を募集しています。</strong></p>
+      <p class="small" style="margin:.4rem 0 .8rem">申込フォームは、お知らせページの該当記事に「📝 参加申込・アンケートに回答する」ボタンとして表示されます。</p>
+      <p class="btn-row">
+        <a class="btn" href="./community-info.html">お知らせページで申し込む</a>
+        <a class="btn ghost" href="./contact.html">直接問い合わせる</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">よくある質問</h2>
+    <details class="faq"><summary>雨が降ったらどうなりますか？</summary><p>小雨決行です。荒天の場合は中止または短縮となります。当日の朝までに、このページと<a href="./community-info.html">お知らせ</a>でご案内します。</p></details>
+    <details class="faq"><summary>駐車場はありますか？</summary><p>会場に駐車場はありません。徒歩・自転車でお越しください。自転車は指定の置き場をご利用ください。</p></details>
+    <details class="faq"><summary>町内会に入っていなくても参加できますか？</summary><p>もちろんです。どなたでもご参加いただけます。</p></details>
+    <details class="faq"><summary>会場で撮影した写真はどう使われますか？</summary><p>町内会の記録・広報（ホームページ・掲示板）に使用する場合があります。掲載を希望されない場合は、その場でスタッフにお声がけください。</p></details>
+  </div>
+</section>
+
+<script>
+document.getElementById('shareBtn')?.addEventListener('click', async () => {
+  const data = { title: document.title, url: location.href };
+  if (navigator.share) { try { await navigator.share(data); return; } catch { /* キャンセル */ } }
+  try { await navigator.clipboard.writeText(location.href); alert('このページのURLをコピーしました。'); }
+  catch { prompt('URLをコピーしてください', location.href); }
+});
+</script>

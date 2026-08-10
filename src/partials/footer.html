@@ -1,0 +1,27 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">{{ org.name }}</p>
+        <p class="footer-note">{{ org.areaText }}</p>
+        <p class="footer-note">{{ org.hallName }}｜{{ org.hallAddress }}</p>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <ul class="footer-links">
+          {{#each nav}}<li><a href="./{{ this.href }}">{{ this.label }}</a></li>{{/each}}
+          {{#each footerLinks}}<li><a href="./{{ this.href }}">{{ this.label }}</a></li>{{/each}}
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-heading">関連リンク</p>
+        <ul class="footer-links">
+          {{#each externalLinks}}<li><a href="{{ this.href }}" target="_blank" rel="noopener">{{ this.label }} ↗</a></li>{{/each}}
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">
+      © {{ build.year }} {{ org.name }}
+      <span class="footer-updated">最終更新 {{ build.stamp }}</span>
+    </p>
+  </div>
+</footer>

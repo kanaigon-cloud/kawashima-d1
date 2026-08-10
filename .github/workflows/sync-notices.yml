@@ -1,0 +1,55 @@
+name: お知らせをスプレッドシートから同期
+
+# スプレッドシートで「公開」にチェックが入ったお知らせを取り込み、
+# 変更があればコミットしてサイトを作り直します。
+on:
+  schedule:
+    # JST 7:00 / 12:00 / 18:00（UTC 22:00 / 03:00 / 09:00）
+    - cron: '0 22,3,9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-notices
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同期
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      count: ${{ steps.sync.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: スプレッドシートから取り込む
+        id: sync
+        run: node tools/sync-notices.mjs
+
+      - name: 変更をコミット
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notices.json
+          git commit -m "お知らせを同期（公開中 ${{ steps.sync.outputs.count }}件）"
+          git push
+
+  publish:
+    name: サイトを作り直す
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
